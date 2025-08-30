@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>کافه قهوه</title>
+
+    <!-- ===== فونت فارسی وزیر ===== -->
+    <link
+      href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <!-- ===== فایل CSS اصلی ===== -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+
+    <!-- ===== فونت آیکون (برای فلش پایین و آیکون‌ها) ===== -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- ===== هدر صفحه ===== -->
+    <header>
+      <!-- ===== تصویر پس‌زمینه هدر (نمایش داده نمیشه، فقط برای CSS ::before استفاده می‌شود) ===== -->
+      <img
+        src="photo/background/nody-عکس-قهوه-برای-بک-گراند-1739303470.jpg"
+        alt="قهوه در کافه"
+        style="display: none"
+      />
+
+      <!-- ===== محتوای اصلی هدر ===== -->
+      <div class="Div_Header">
+        <!-- ===== عنوان اصلی هدر ===== -->
+        <h1 >کافه قهوه</h1>
+
+        <!-- ===== خط جداکننده ===== -->
+        <hr />
+
+        <!-- ===== توضیح کوتاه زیر عنوان ===== -->
+        <h2>یکی از بهترین کافه و قهوه در ایران</h2>
+
+        <hr />
+
+        <!-- ===== متن اول هدر ===== -->
+        <p class="frist"><strong>بهترین قهوه</strong> را اینجا تست کنید</p>
+
+        <!-- ===== متن دوم هدر ===== -->
+        <p class="second">بهترین خاطرات را برایتان میسازیم</p>
+
+        <!-- ===== دکمه منو ===== -->
+        <button id="menuBtn">منو</button>
+
+        <!-- ===== آیکون فلش پایین زیر دکمه ===== -->
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </header>
+
+    <!-- ===== کارت های منو ==== -->
+
+    <section id="menu" class="menu-section">
+      <h2>نوشیدنی ها بر پایه قهوه</h2>
+      <div class="menu-container">
+        <!-- کارت اسپرسو -->
+        <article
+          class="menu-card"
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <h3 itemprop="name">اسپرسو</h3>
+          <p class="en" itemprop="alternateName">Espresso</p>
+          <img
+            src="photo/coffe/نوشیدنی 1.png"
+            alt="نوشیدنی اسپرسو تازه"
+            loading="lazy"
+            itemprop="image"
+          />
+          <span
+            class="price"
+            itemprop="offers"
+            itemscope
+            itemtype="https://schema.org/Offer"
+          >
+            <meta itemprop="priceCurrency" content="IRR" />
+            <span itemprop="price">150</span> تومان
+          </span>
+        </article>
+
+        <!-- کارت کاپوچینو -->
+        <article
+          class="menu-card"
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <h3 itemprop="name">کاپوچینو</h3>
+          <p class="en" itemprop="alternateName">Cappuccino</p>
+          <img
+            src="photo/coffe/نوشیدنی 3.png"
+            alt="فنجان کاپوچینو خوشمزه"
+            loading="lazy"
+            itemprop="image"
+          />
+          <span
+            class="price"
+            itemprop="offers"
+            itemscope
+            itemtype="https://schema.org/Offer"
+          >
+            <meta itemprop="priceCurrency" content="IRR" />
+            <span itemprop="price">210</span> تومان
+          </span>
+        </article>
+
+        <!-- کارت موکا -->
+        <article
+          class="menu-card"
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <h3 itemprop="name">موکا</h3>
+          <p class="en" itemprop="alternateName">Mocha</p>
+          <img
+            src="photo/coffe/نوشیدنی 2.png"
+            alt="قهوه موکا خامه‌ای"
+            loading="lazy"
+            itemprop="image"
+          />
+          <span
+            class="price"
+            itemprop="offers"
+            itemscope
+            itemtype="https://schema.org/Offer"
+          >
+            <meta itemprop="priceCurrency" content="IRR" />
+            <span itemprop="price">320</span> تومان
+          </span>
+        </article>
+
+        <!-- کارت قهوه ترک -->
+        <article
+          class="menu-card"
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <h3 itemprop="name">قهوه ترک</h3>
+          <p class="en" itemprop="alternateName">Turkish Coffee</p>
+          <img
+            src="photo/coffe/نوشیدنی 4.png"
+            alt="قهوه Turkish Coffee"
+            loading="lazy"
+            itemprop="image"
+          />
+          <span
+            class="price"
+            itemprop="offers"
+            itemscope
+            itemtype="https://schema.org/Offer"
+          >
+            <meta itemprop="priceCurrency" content="IRR" />
+            <span itemprop="price">180</span> تومان
+          </span>
+        </article>
+
+        <!-- کارت آمریکانو -->
+        <article
+          class="menu-card"
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <h3 itemprop="name">آمریکانو</h3>
+          <p class="en" itemprop="alternateName">Americano</p>
+          <img
+            src="photo/coffe/نوشیدنی 7.png"
+            alt="قهوه آمریکانو"
+            loading="lazy"
+            itemprop="image"
+          />
+          <span
+            class="price"
+            itemprop="offers"
+            itemscope
+            itemtype="https://schema.org/Offer"
+          >
+            <meta itemprop="priceCurrency" content="IRR" />
+            <span itemprop="price">190</span> تومان
+          </span>
+        </article>
+
+        <!-- کارت لاته -->
+        <article
+          class="menu-card"
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <h3 itemprop="name">لاته</h3>
+          <p class="en" itemprop="alternateName">Latte</p>
+          <img
+            src="photo/coffe/نوشیدنی 5 .png"
+            alt=" لاته"
+            loading="lazy"
+            itemprop="image"
+          />
+          <span
+            class="price"
+            itemprop="offers"
+            itemscope
+            itemtype="https://schema.org/Offer"
+          >
+            <meta itemprop="priceCurrency" content="IRR" />
+            <span itemprop="price">320</span> تومان
+          </span>
+        </article>
+
+        <!-- کارت آیس لاته -->
+        <article
+          class="menu-card"
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <h3 itemprop="name">آیس لاته</h3>
+          <p class="en" itemprop="alternateName">Iced Latte</p>
+          <img
+            src="photo/coffe/نوشیدنی 6.png"
+            alt="قهوه موکا خامه‌ای"
+            loading="lazy"
+            itemprop="image"
+          />
+          <span
+            class="price"
+            itemprop="offers"
+            itemscope
+            itemtype="https://schema.org/Offer"
+          >
+            <meta itemprop="priceCurrency" content="IRR" />
+            <span itemprop="price">250</span> تومان
+          </span>
+        </article>
+
+        <!-- کارت فلت وایت -->
+        <article
+          class="menu-card"
+          itemscope
+          itemtype="https://schema.org/Product"
+        >
+          <h3 itemprop="name">فلت وایت</h3>
+          <p class="en" itemprop="alternateName">Flat White</p>
+          <img
+            src="photo/coffe/نوشیدنی 8.png"
+            alt="قهوه فلت وایت"
+            loading="lazy"
+            itemprop="image"
+          />
+          <span
+            class="price"
+            itemprop="offers"
+            itemscope
+            itemtype="https://schema.org/Offer"
+          >
+            <meta itemprop="priceCurrency" content="IRR" />
+            <span itemprop="price">270</span> تومان
+          </span>
+        </article>
+      </div>
+    </section>
+
+    <section class="text_section" lang="fa">
+      <!-- تیتر اصلی بخش -->
+      <h1>چرا قهوه برای شما <span>مفید</span> است</h1>
+
+      <!-- خط جداکننده اصلی -->
+      <hr id="Hr_One" />
+
+      <!-- مقدمه یا توضیح کوتاه درباره فواید قهوه -->
+      <p>
+        :قهوه فقط خوشمزه نیست، بلکه مصرف متعادل آن فواید زیادی برای سلامتی دارد
+      </p>
+
+      <!-- اولین فایده: افزایش انرژی و تمرکز -->
+      <p>
+        افزایش انرژی و تمرکز: کافئین موجود در قهوه باعث افزایش هوشیاری و کاهش
+        خستگی می‌شود
+      </p>
+
+      <!-- خط جداکننده بین بخش‌های فواید -->
+      <hr class="Hr_secend" />
+
+      <!-- دومین فایده: سرشار از آنتی‌اکسیدان‌ها -->
+      <p>
+        سرشار از آنتی‌اکسیدان‌ها: قهوه حاوی آنتی‌اکسیدان‌های قوی است که به
+        محافظت از سلول‌های بدن کمک می‌کنند
+      </p>
+
+      <!-- خط جداکننده بین بخش‌های فواید -->
+      <hr class="Hr_secend" />
+
+      <!-- سومین فایده: حمایت از سلامت مغز -->
+      <p>
+        حمایت از سلامت مغز: مطالعات نشان می‌دهد مصرف منظم قهوه ممکن است خطر
+        ابتلا به آلزایمر و پارکینسون را کاهش دهد
+      </p>
+    </section>
+
+   <!-- بخش تماس با ما -->
+<section class="contact_us">
+  <div>
+    <!-- پیام خوش آمدگویی -->
+    <p>...میبینمتون</p>
+    <!-- اطلاعات قرار ملاقات -->
+    <p>
+      <span> :قرارما </span>
+      <br />
+      مشهد,خیابان کوثر , کوچه کوثر12/1
+    </p>
+    <!-- دعوت به ارسال نظرات و پیشنهادات -->
+    <p>:خوشحال می‌شیم نظرات و پیشنهادات شما رو بشنویم</p>
+    <!-- بخش آیکون‌ها -->
+    <div class="social-icons">
+      <!-- لینک اینستاگرام -->
+      <a href="https://instagram.com/yourpage" target="_blank">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <!-- لینک واتساپ -->
+      <a href="https://wa.me/989123456789" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <!-- لینک تلگرام -->
+      <a href="https://t.me/yourchannel" target="_blank">
+        <i class="fab fa-telegram"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+  </body>
+</html>

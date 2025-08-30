@@ -1,0 +1,772 @@
+/* ======= تنظیم اندازه جعبه همه عناصر ======= */
+* {
+    box-sizing: border-box; 
+    /* باعث می‌شود padding و border داخل اندازه عنصر حساب شود و از بیرون زدن به سمت چپ و راست جلوگیری کند */
+}
+
+/* ======= تنظیمات پایه برای کل بدنه صفحه ======= */
+body {
+  margin: 0;                  
+  /* حذف فاصله پیش‌فرض مرورگر از اطراف صفحه */
+  padding: 0;                 
+  /* حذف فاصله داخلی پیش‌فرض */
+  font-family: 'Vazirmatn', sans-serif; 
+  /* فونت خوانا و فارسی */
+  line-height: 1.6;           
+  /* فاصله بین خطوط برای راحتی خواندن متن */
+  background-color: #fff;     
+  /* رنگ پس‌زمینه سفید */
+  -webkit-font-smoothing: antialiased; 
+  /* بهبود نمایش فونت در مرورگرهای کروم و سافاری */
+}
+
+/* ======= تنظیمات اصلی هدر ======= */
+.Div_Header {
+    position: relative;
+    /* اجازه می‌دهد ::before در پشت محتوا قرار گیرد */
+    background: none; 
+    /* حذف تصویر پس‌زمینه مستقیم */
+    width: 100%; 
+    /* عرض کامل صفحه */
+    text-align: center; 
+    /* وسط چین کردن متن‌ها */
+    display: flex;
+    flex-direction: column; 
+    /* چینش عناصر به صورت ستونی */
+    justify-content: center; 
+    /* مرکز چین کردن عمودی محتوا */
+}
+
+/* ======= تصویر پس‌زمینه شفاف هدر ======= */
+.Div_Header::before {
+    content: "";
+    position: absolute; 
+    /* موقعیت دهی مطلق در هدر */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("photo/background/nody-عکس-قهوه-برای-بک-گراند-1739303470.jpg");
+    /* مسیر تصویر پس‌زمینه */
+    background-size: cover; 
+    /* تصویر کل هدر را بپوشاند */
+    background-position: center; 
+    /* مرکز تصویر در هدر */
+    opacity: 0.5; 
+    /* شفافیت تصویر */
+    z-index: -1;  
+    /* قرار گرفتن پشت محتوای هدر */
+}
+
+/* ======= عنوان اصلی هدر ======= */
+.Div_Header > h1 {
+    margin: 0; 
+    /* حذف فاصله پیش‌فرض مرورگر */
+    font-size:60px; 
+    /* اندازه فونت بزرگ */
+    text-align: center; 
+    /* وسط چین */
+}
+
+/* ======= خط جداکننده ======= */
+.Div_Header > hr {
+    width: 200px; 
+    /* طول خط */
+}
+
+/* ======= توضیح کوتاه زیر عنوان ======= */
+.Div_Header > h2 {
+    text-align: center; 
+    /* وسط چین */
+    font-size: 10px; 
+    /* اندازه کوچک */
+}
+
+/* ======= متن اول هدر ======= */
+.Div_Header > .frist {
+    margin-top: 30px;
+    margin-bottom: 10px; 
+    text-align: center; 
+    font-size:50px; 
+    /* اندازه بزرگ برای جلب توجه */
+}
+
+/* ======= متن دوم هدر ======= */
+.Div_Header > .second{
+    text-align: center; 
+    margin-top: 0px; 
+}
+
+/* ======= دکمه هدر ======= */
+.Div_Header > button {
+  width:100px;             
+  height: 40px;            
+  /* ارتفاع کل دکمه */
+  font-size: 22px;
+  color: #c8a287;
+  background-color: #f9eeeec0; 
+  cursor: pointer; 
+  margin: 30px  auto ; 
+  display: block;
+  line-height: 40px;       
+  /* متن دقیق وسط دکمه */
+  text-align: center;
+  padding: 0;             
+  /* حذف padding عمودی */
+  border: 1px solid #c8a287;
+  border-radius: 5px; 
+  /* گوشه‌های گرد */
+}
+
+/* ======= افکت هاور و کلیک دکمه ======= */
+.Div_Header > button:hover,
+.Div_Header > button:active {
+    transition: all 0.3s ease; 
+    /* تغییرات به آرامی انجام شود */
+    background-color: #9c826488; 
+    color: rgb(43, 43, 232); 
+    transform: scale(1.1); 
+    /* بزرگ شدن کمی */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+    /* سایه زیر دکمه */
+    font-size: 22px; 
+    /* جلوگیری از جابه‌جایی متن */
+}
+
+/* ======= انیمیشن فلش======= */
+button + .fas {
+    display: block;          
+    margin: 10px auto 0;     
+    font-size: 24px;         
+    animation: bounce 2s infinite ease-in-out; /* زمان بیشتر و حرکت نرم */
+    color: #000;             
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); } /* حرکت 10px به بالا */
+}
+
+
+
+/* ======= ریسپانسیو موبایل (عرض تا 600px) ======= */
+@media screen and (max-width: 600px) {
+    .Div_Header {
+        padding: 30px 15px; 
+        /* فاصله داخلی کمتر برای موبایل */
+    }
+    .Div_Header > h1 {
+        font-size: 36px; 
+        /* کوچک‌تر کردن عنوان اصلی */
+    }
+    .Div_Header > hr {
+        width: 120px; 
+    }
+    .Div_Header > h2 {
+        font-size: 8px; 
+    }
+    .Div_Header > .frist {
+        font-size: 28px;
+        margin-top: 20px;
+    }
+    .Div_Header > .second {
+        font-size: 16px;
+    }
+    .Div_Header > button {
+        width: 80px;
+        height: 35px;
+        font-size: 18px;
+        line-height: 35px;
+    }
+}
+
+/* ======= ریسپانسیو تبلت (عرض 601px تا 1024px) ======= */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+    .Div_Header {
+        padding: 40px 20px;
+    }
+    .Div_Header > h1 {
+        font-size: 48px;
+    }
+    .Div_Header > hr {
+        width: 150px;
+    }
+    .Div_Header > h2 {
+        font-size: 9px;
+    }
+    .Div_Header > .frist {
+        font-size: 36px;
+    }
+    .Div_Header > .second {
+        font-size: 14px;
+    }
+    .Div_Header > button {
+        width: 90px;
+        height: 38px;
+        font-size: 20px;
+        line-height: 38px;
+    }
+}
+
+/* ======= ریسپانسیو دسکتاپ (عرض بالاتر از 1024px) ======= */
+@media screen and (min-width: 1025px) {
+    .Div_Header {
+        padding: 60px 50px;
+    }
+    .Div_Header > h1 {
+        font-size: 60px;
+    }
+    .Div_Header > hr {
+        width: 200px;
+    }
+    .Div_Header > h2 {
+        font-size: 10px;
+    }
+    .Div_Header > .frist {
+        font-size: 50px;
+    }
+    .Div_Header > .second {
+        font-size: 18px;
+    }
+    .Div_Header > button {
+        width: 100px;
+        height: 40px;
+        font-size: 22px;
+        line-height: 40px;
+    }
+}
+
+
+/* ======= استایل بخش دوم صفحه منو  ======= */
+/* بخش کلی منو */
+.menu-section {
+  padding: 40px 20px;
+  background-color: #c8a287; /* رنگ پس‌زمینه مثل عکس */
+  text-align: center;
+}
+
+.menu-section h2 {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #000;
+}
+
+/* کانتینر کارت‌ها */
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* استایل کارت‌ها */
+.menu-card {
+  background: #f9f5ef;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* عنوان‌ها */
+.menu-card h3 {
+  font-size: 18px;
+  color: #a35b2c;
+  margin-bottom: 5px;
+}
+
+.menu-card .en {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+/* تصویر */
+.menu-card img {
+  width: 80px;
+  height: auto;
+  margin-bottom: 15px;
+}
+
+/* قیمت */
+.menu-card .price {
+    width: 200px;
+  display: inline-block;
+  background: #d9c2a4;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #000;
+  font-weight: bold;
+}
+
+/* ======= استایل کلی کارت ها ======= */
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 کارت در هر ردیف برای دسکتاپ */
+  gap: 35px; /* فاصله بین کارت‌ها */
+  padding: 20px;
+}
+
+.menu-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px); /* کمی بالا رفتن کارت */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15); /* سایه قوی‌تر */
+  transition: all 0.3s ease;
+}
+
+
+.menu-card img {
+  width: 100%;           /* عکس همیشه تمام عرض کارت */
+  max-width: 100px;      /* حداکثر عرض عکس در دسکتاپ */
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+
+.menu-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.menu-card p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ======= ریسپانسیو تبلت (تا 900px) ======= */
+@media screen and (max-width: 900px) {
+  .menu-container {
+    grid-template-columns: repeat(2, 1fr); /* دو کارت در هر ردیف */
+    gap: 15px;
+  }
+
+  .menu-card {
+    padding: 15px;
+  }
+
+  .menu-card h3 {
+    font-size: 16px;
+  }
+
+  .menu-card p {
+    font-size: 13px;
+  }
+
+  .menu-card img {
+    max-width: 150px;   /* عکس‌ها کمی کوچکتر در تبلت */
+    max-height: 120px;
+  }
+
+}
+
+/* ======= ریسپانسیو موبایل (تا 600px) ======= */
+@media screen and (max-width: 600px) {
+  .menu-container {
+    grid-template-columns: 1fr; /* یک کارت در هر ردیف */
+    gap: 15px;
+  }
+
+  .menu-card {
+    padding: 10px; /* کاهش اندازه کارت */
+    font-size: 13px;
+    width: 100%;
+  }
+
+  .menu-card h3 {
+    font-size: 14px;
+  }
+
+  .menu-card p {
+    font-size: 12px;
+  }
+
+  .menu-card img {
+    max-width: 120px;
+    
+  }
+}
+
+
+
+
+
+/* ======= استایل قسمت فواید قهوه ======= */
+.text_section {
+    position: relative; 
+    /* اجازه می‌دهد ::before در پشت محتوا قرار گیرد */
+    background: none; 
+    /* حذف تصویر پس‌زمینه مستقیم */
+    width: 100%; 
+    /* عرض کامل صفحه */
+    text-align: center; 
+    /* وسط چین کردن متن‌ها */
+    display: flex;
+    flex-direction: column; 
+    /* چینش عناصر به صورت ستونی */
+    justify-content: center; 
+    /* مرکز چین کردن عمودی محتوا */
+}
+
+/* تصویر پس‌زمینه  */
+.text_section::before {
+    content: "";
+    position: absolute; 
+    /* موقعیت دهی مطلق برای تصویر پس‌زمینه */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("photo/background/roastedcoffee.jpg");
+    /* مسیر تصویر پس‌زمینه */
+    background-size: cover; 
+    /* تصویر کل هدر را بپوشاند */
+    background-position: center; 
+    /* تصویر در مرکز قرار گیرد */
+    opacity: 0.7; 
+    /* شفافیت تصویر */
+    z-index: -1;  
+    /* تصویر پشت محتوای هدر قرار گیرد */
+}
+
+/* استایل تیتر  */
+.text_section > h1{
+  margin: 0;
+  padding: 60px;
+  font-size: 55px;
+}
+
+/* استایل رنگ و سایه برای کلمه مهم داخل تیتر */
+.text_section > h1 > span {
+  color: #d9c2a4;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+/* خط جداکننده اصلی */
+.text_section > #Hr_One{
+  border: none;
+  border-top: 3px dashed #d9c2a4; /* خط خط‌چین */
+  margin: 0px 500px; /* فاصله از چپ و راست */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* سایه کوچک */
+}
+
+/* استایل پاراگراف اول */
+.text_section > p:nth-of-type(1) {
+  color: white; /* رنگ متن سفید */
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.5); /* سایه متن */
+}
+
+/* خطوط جداکننده دوم و سوم */
+.text_section > .Hr_secend{
+  border: none;            /* خط پیش‌فرض مرورگر حذف می‌شود */
+  height: 1px;             /* نازک */
+  background-color: #d9c2a4; /* رنگ خط */
+  margin: 2px 600px;          /* فاصله بالا و پایین */
+}
+
+/* فاصله پاراگراف آخر از پایین */
+.text_section > p:nth-of-type(4) {
+  margin-bottom: 60px;
+}
+
+/* ================== ریسپانسیو ================== */
+/* برای نمایش بهتر در تبلت‌ها و موبایل‌ها */
+@media (max-width: 1200px) {
+    .text_section > h1 {
+        font-size: 45px;
+        padding: 40px;
+    }
+
+    .text_section > #Hr_One,
+    .text_section > .Hr_secend {
+        margin: 0px 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .text_section > h1 {
+        font-size: 35px;
+        padding: 30px;
+    }
+
+    .text_section > #Hr_One,
+    .text_section > .Hr_secend {
+        margin: 0px 50px;
+    }
+
+    .text_section > p:nth-of-type(1) {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .text_section > h1 {
+        font-size: 28px;
+        padding: 20px;
+    }
+
+    .text_section > #Hr_One,
+    .text_section > .Hr_secend {
+        margin: 0px 20px;
+    }
+
+    .text_section > p {
+        font-size: 14px;
+    }
+}
+
+
+
+/* ================== صفحه اخر ================== */
+
+.contact_us {
+    position: relative; 
+    /* اجازه می‌دهد ::before در پشت محتوا قرار گیرد */
+    background: none; 
+    /* حذف تصویر پس‌زمینه مستقیم */
+    width: 100%; 
+    /* عرض کامل صفحه */
+    text-align:right; 
+    /* وسط چین کردن متن‌ها */
+    display: flex;
+    /* چینش عناصر به صورت ستونی */
+    justify-content:right; 
+    /* مرکز چین کردن عمودی محتوا */
+}
+
+/* تصویر پس‌زمینه  */
+.contact_us::before {
+    content: "";
+    position: absolute; 
+    /* موقعیت دهی مطلق برای تصویر پس‌زمینه */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 500px;
+    background-image: url("photo/background/last.jpg");
+    /* مسیر تصویر پس‌زمینه */
+    background-size: auto; 
+    /* تصویر کل هدر را بپوشاند */
+    background-position: center; 
+    /* تصویر در مرکز قرار گیرد */
+    opacity: 0.9; 
+    /* شفافیت تصویر */
+    z-index: -1;  
+    /* تصویر پشت محتوای هدر قرار گیرد */
+              /* ارتفاع تصویر برابر با کادر */
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+.contact_us > div{
+ position: relative;
+  background-color: rgba(255, 255, 255, 0.3); /* شیشه‌ای */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+   box-shadow: 0 8px 32px 0 rgba(0,0,0,0.1);
+  border: 1px solid rgba(255,255,255,0.3);
+  text-align: center;
+  width: 600px;                              
+  border-radius: 50px;                         
+  color: black;         
+  margin-right: 10px;                     
+  margin-top: 20px;      
+  padding: 30px;              
+}
+
+/* خط عمودی سمت راست باکس */
+.contact_us > div::before {
+  content: "";
+  position: absolute;
+  top: 20px;           /* فاصله از بالای باکس */
+  right: 40px;            /* سمت راست باکس */
+  width: 1px;          /* ضخامت خط عمودی */
+  height: calc(450px - 20px); /* ارتفاع تقریبی باکس */
+  background-color: #a69c8e; /* رنگ خط */
+  border-radius: 2px;
+}
+
+/* خط افقی پایین باکس */
+.contact_us > div::after {
+  content: "";
+  position: absolute;
+  bottom: 20px;           /* پایین باکس */
+  left: 40px;          /* فاصله از چپ باکس */
+  width: calc(550px - 20px); /* طول خط افقی */
+  height: 1px;         /* ضخامت خط افقی */
+  background-color: #a69c8e; /* رنگ خط */
+  border-radius: 2px;
+}
+
+
+
+
+
+.contact_us > div > p:nth-of-type(1){
+  color:#a35b2c;
+  font-size:66px;
+  margin-top: 0px;
+}
+
+
+
+.contact_us > div > p:nth-of-type(2) > span{
+  font-size: 30px;
+}
+
+.contact_us > div > p:nth-of-type(3){
+  margin-top: 70px;
+}
+
+
+
+.social-icons {
+  margin-top: 12px;
+  display: flex;
+  justify-content:center;
+  gap: 20px; /* فاصله بین آیکون‌ها */
+}
+
+.social-icons a {
+  font-size: 30px;       /* سایز متوسط */
+  color: #555;           /* رنگ پیش‌فرض خاکستری */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2); /* کمی بزرگ‌تر بشه موقع هاور */
+}
+
+/* رنگ اختصاصی هر شبکه */
+.social-icons a .fa-instagram {
+  color: #e1306c;
+}
+
+.social-icons a .fa-whatsapp {
+  color: #25D366;
+}
+
+.social-icons a .fa-telegram {
+  color: #0088cc;
+}
+
+
+/* ریسپانسیو برای صفحه‌نمایش‌های کوچکتر */
+@media screen and (max-width: 1024px) {
+    .contact_us > div {
+        width: 80%; /* کاهش عرض باکس‌ها */
+        padding: 20px;
+    }
+
+     .contact_us::before {
+    background-position: left center; /* نمایش سمت چپ تصویر */
+    background-size: cover;           /* بهتر است تصویر کل باکس را بپوشاند */
+  }
+    .contact_us > div::before {
+        right: 20px; /* فاصله کمتر برای خط عمودی */
+        height: calc(400px - 20px); /* کاهش ارتفاع تقریبی خط */
+    }
+    .contact_us > div::after {
+        width: calc(70% - 20px); /* خط افقی کوتاه‌تر */
+        left: 15px;
+    }
+    .contact_us > div > p:nth-of-type(1) {
+        font-size: 48px; /* کوچک‌تر کردن عنوان */
+    }
+    .contact_us > div > p:nth-of-type(2) > span {
+        font-size: 24px; /* کوچک‌تر کردن زیرعنوان */
+    }
+}
+
+/* موبایل کوچک‌تر */
+@media screen and (max-width: 600px) {
+    .contact_us {
+        flex-direction: column; /* چینش عمودی باکس‌ها */
+        text-align: center; /* وسط چین کردن متن */
+    }
+     .contact_us::before {
+    background-position: 10% center; /* نمایش سمت چپ تصویر */
+    background-size: cover;           /* بهتر است تصویر کل باکس را بپوشاند */
+     }
+    .contact_us > div {
+        width: 90%; /* پر کردن تقریبی صفحه موبایل */
+        margin-right: 0;
+        margin-left: auto;
+        margin-bottom: 20px;
+    }
+    .contact_us > div::before,
+    .contact_us > div::after {
+        display: none; /* حذف خطوط تزئینی برای موبایل */
+    }
+    .contact_us > div > p:nth-of-type(1) {
+        font-size: 36px;
+    }
+    .contact_us > div > p:nth-of-type(2) > span {
+        font-size: 20px;
+    }
+}
+
+
+@media (max-width: 768px) {
+  .contact_us > div {
+    width: 90%;          /* باکس روی موبایل کوچک‌تر شود */
+    margin-left: auto;    /* مرکز چین کردن افقی */
+    margin-right: auto;   /* مرکز چین کردن افقی */
+    margin-top: 70px;
+
+  }
+  .contact_us::before {
+    background-position: 10% center; /* نمایش سمت چپ تصویر */
+    background-size: cover;           /* بهتر است تصویر کل باکس را بپوشاند */
+  }
+  .contact_us > div::before,
+  .contact_us > div::after {
+    display: none;       /* خطوط عمودی و افقی روی موبایل پنهان شود */
+  }
+
+  .contact_us > div > p:nth-of-type(1) {
+    font-size: 40px;     /* کوچک‌تر کردن فونت عنوان */
+  }
+
+  .contact_us > div > p:nth-of-type(2) > span {
+    font-size: 20px;     /* کوچک‌تر کردن فونت زیرعنوان */
+  }
+
+  .contact_us > div > p:nth-of-type(3) {
+    margin-top: 50px;    /* فاصله کمتر برای موبایل */
+    font-size: 12px;
+  }
+}
+
+
+
+/* ====== انیمیشن اسکرول ====== */
+/* حالت اولیه */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(20px); /* مقدار کمتر، کمتر تداخل میده */
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform; /* بهینه‌سازی برای GPU */
+}
+
+/* وقتی تو دید هست */
+.scroll-animate.show {
+  opacity: 1;
+  transform: translateY(0);
+}
